@@ -25,8 +25,8 @@ x_test_transformed=transformar.transform(x_test)
 
 
 scaler = StandardScaler()
-scaler.fit_transform(x_train_transformed)
-scaler.transform(x_test_transformed)
+x_train_scailed=scaler.fit_transform(x_train_transformed)
+x_test_scailed=scaler.transform(x_test_transformed)
 
 model = Sequential()
 
@@ -36,6 +36,11 @@ model.add(Dense(4, activation='relu'))
 model.add(Dense(1, activation='sigmoid'))
 
 model.compile(optimizer='Adam',loss='binary_crossentropy',metrics=['accuracy'])
-result = model.fit(x_train_transformed,y_train,batch_size=50,epochs=100,verbose=1,validation_split=0.2)
+result = model.fit(x_train_scailed,y_train,batch_size=50,epochs=100,verbose=1,validation_split=0.2)
 
-y_pred = model.predict(x_test_transformed)
+model.save("churn_model.h5")
+
+import joblib
+
+joblib.dump(transformar, "transformer.pkl")
+joblib.dump(scaler, "scaler.pkl")
